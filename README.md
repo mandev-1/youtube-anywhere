@@ -24,6 +24,18 @@ Přesouvá **původní** video z **YouTube**, **Kicku** (např. `kick.com/xqc`),
 - **Přetáčení:** Když kanál přetáčení dovoluje – VOD, nebo živé vysílání, ve kterém se dá vrátit zpět (aspoň o 2 minuty) – ukáže novější Chrome v PiP tlačítka ±10 s a posuvník. U živého vysílání bez možnosti vrátit se zpět (na Twitchi běžné) tlačítka nejsou.
 - **Klávesové zkratky:** *Pozastavit / pustit*, *Přetočit o 10 s zpět* a *Přetočit o 10 s dopředu* fungují na všech podporovaných webech, i když jsi v jiné záložce. Chrome dovoluje rozšíření předvyplnit jen 4 zkratky, takže si je nastav v `chrome://extensions/shortcuts`. Pauzu ovládá i klávesa ⏯ na klávesnici.
 
+### Zvuk: hlasitost až 300 % a ekvalizér
+
+Nativní PiP okno Chromu má jen tlačítko *Ztlumit*, posuvník do něj přidat nejde. Hlasitost proto nastavíš v postranním panelu **Zvuk**, který zůstane otevřený i na ostatních záložkách:
+
+- **Otevření:** pravým tlačítkem na ikonu rozšíření → *Zvuk: hlasitost, zesílení a ekvalizér*, nebo zkratkou *Otevřít panel Zvuk* (nastav v `chrome://extensions/shortcuts`). Najdeš ho i v nabídce postranních panelů Chromu.
+- **Hlasitost 0–300 %:** do 100 % mění hlasitost videa, nad 100 % zvuk zesiluje rozšíření. Omezovač hlídá, aby nepraskal. Je tu i ztlumení a rychlá volba 50 / 100 / 150 / 200 %.
+- **Ekvalizér:** pět pásem (60 Hz – 12 kHz, ±12 dB) a předvolby *Basy*, *Řeč*, *Výšky* a *Méně basů*. Dvojklik na pásmo ho vrátí na 0.
+- **Zkratky:** *Zesílit o 10 %* a *Ztlumit o 10 %* fungují odkudkoli v Chromu, ikona rozšíření na chvíli ukáže novou hlasitost. Nastav je v `chrome://extensions/shortcuts`.
+- Panel ovládá stejnou kartu jako ostatní zkratky: tu s PiP, jinak aktivní, jinak tu, která hraje. Nahoře vidíš, o kterou jde.
+- Zesílení a ekvalizér platí pro celou kartu (i další video nebo reel) do jejího zavření.
+- Chrome pustí zesílení a ekvalizér až poté, co na stránku s videem aspoň jednou klikneš. Panel na to upozorní a nastavení se zapne samo po prvním kliknutí. U videí z cizí domény (některé reely na Instagramu) funguje jen hlasitost do 100 %.
+
 ### Kick VOD po výpadku pokračuje, kde bylo
 
 Když se při sledování VOD na Kicku přehrávač kvůli výpadku spojení nebo chybě načte znovu, začal by od začátku. Rozšíření si průběžně pamatuje pozici a video vrátí tam, kde bylo – i když stránku obnovíš (ve stejné kartě). Dokoukané video začne příště od začátku a odkaz s časem (`?t=…`) má přednost.
@@ -63,10 +75,12 @@ Rozšíření se pokusí okno umístit **vlevo dole v rámci aktuálního okna C
 ```text
 youtube-mini-left/
 ├── manifest.json       # MV3 manifest + oprávnění + klávesové zkratky
-├── background.js       # toolbar, správa záložek, PiP zkratky a pozice
+├── background.js       # toolbar, správa záložek, zkratky, pozice PiP, panel Zvuk
 ├── pip.js              # skutečný video element -> PiP
 ├── autopip.js          # automatické PiP a ovládání Reels / Shorts v PiP
 ├── media-controls.js   # pauza a přetáčení v PiP (Kick, Twitch) a zkratky pro ně
+├── audio-controls.js   # hlasitost, zesílení a ekvalizér v kartě s videem (Web Audio)
+├── audio-panel.html    # postranní panel Zvuk (+ audio-panel.js, audio-panel.css)
 ├── kick-vod.js         # Kick VOD po výpadku pokračuje, kde bylo
 ├── instagram-fix.js    # běh Instagramu na pozadí ve světě stránky (MAIN world)
 ├── assets/             # ikony
@@ -77,6 +91,7 @@ youtube-mini-left/
 
 - `PIP_SIZE` v `background.js`: požadovaná šířka/výška.
 - `PLACEMENT_MARGIN`: odstup od levého a spodního okraje.
+- `MAX_LEVEL` a `EQ_BANDS` v `audio-controls.js`: nejvyšší zesílení a pásma ekvalizéru; předvolby jsou v `PRESETS` v `audio-panel.js`.
 - `score()` v `pip.js` a `scoreVideo()` v `autopip.js`: algoritmus výběru nejvhodnějšího videa.
 
 Rozšíření neodesílá data na server ani nevyžaduje žádné externí knihovny.

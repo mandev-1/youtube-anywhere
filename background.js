@@ -18,6 +18,9 @@ const VIDEO_SITE_URL = /^https:\/\/(?:(?:www\.|m\.)youtube\.com|(?:www\.)?kick\.
 const PLACEMENT_MARGIN = 16;
 const PIP_SIZE = { width: 360, height: 220 };
 const SEEK_STEP = 10;
+const VOLUME_STEP = 0.1;
+const BADGE_FLASH_MS = 1500;
+const AUDIO_MENU_ID = "audio-panel";
 
 // Je-li PiP okno dostupné přes chrome.windows, zkusíme jej posunout vlevo dolů.
 let placement = null;
@@ -28,8 +31,26 @@ chrome.action.onClicked.addListener((clickedTab) => {
   void toggleFromAction(clickedTab);
 });
 
-chrome.commands.onCommand.addListener((command) => {
-  if (command === "next_video" || command === "prev_video") {
+chrome.runtime.onInstalled.addListener(() => {
+  // Pravé kliknutí na ikonu rozšíření: panel Zvuk.
+  chrome.contextMenus.create({
+    id: AUDIO_MENU_ID,
+    title: "Zvuk: hlasitost, zesílení a ekvalizér",
+    contexts: ["action"]
+  }, () => void chrome.runtime.lastError);
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === AUDIO_MENU_ID) openAudioPanel(tab);
+});
+
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (command === "audio_panel") {
+    // sidePanel.open musí běžet hned v obsluze zkratky, jinak Chrome ztratí gesto uživatele.
+    openAudioPanel(tab);
+  } else if (command === "volume_up" || command === "volume_down") {
+    void stepVolume(command === "volume_up" ? VOLUME_STEP : -VOLUME_STEP);
+  } else if (command === "next_video" || command === "prev_video") {
     void sendToVideoTab({ type: "navigate-reel", direction: command === "next_video" ? 1 : -1 });
   } else if (command === "play_pause") {
     // Obslouží media-controls.js; přetáčí jen tam, kde to kanál dovoluje.
@@ -43,8 +64,20 @@ chrome.commands.onCommand.addListener((command) => {
   }
 });
 
-// autopip.js hlásí každé otevření/zavření PiP (i automatické a přes křížek).
-chrome.runtime.onMessage.addListener((message, sender) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // Panel Zvuk: požadavek pro kartu s videem, odpověď i s tím, o kterou kartu jde.
+  // Jen ze stránek rozšíření, ne z content scriptů na webech.
+  if (message?.type === "audio-request" && sender?.url?.startsWith(chrome.runtime.getURL(""))) {
+    void sendToVideoTab({ ...message.request, type: "audio" }).then(({ tab, response }) => {
+      sendResponse({
+        tab: tab ? { id: tab.id, title: tab.title, favIconUrl: tab.favIconUrl, host: hostOf(tab.url) } : null,
+        state: response ?? null
+      });
+    });
+    return true;
+  }
+
+  // autopip.js hlásí každé otevření/zavření PiP (i automatické a přes křížek).
   if (message?.type !== "pip-state") return;
   if (message.state === "opened") {
     if (sender?.tab?.id != null) {
@@ -85,37 +118,87 @@ chrome.windows.onCreated.addListener((newWindow) => {
 });
 
 // Pošle zprávu kartě s videem: nejdřív té s PiP, pak aktivní, pak té, která hraje.
+// Vrací vybranou kartu a odpověď content scriptu (když žádná není, undefined).
 async function sendToVideoTab(message) {
+  let target = null;
   try {
-    let targetTabId = activePipTabId;
-    if (targetTabId != null) {
-      const tab = await chrome.tabs.get(targetTabId).catch(() => null);
-      if (!tab || !VIDEO_SITE_URL.test(tab.url || "")) {
-        targetTabId = null;
-      }
+    if (activePipTabId != null) {
+      const tab = await chrome.tabs.get(activePipTabId).catch(() => null);
+      if (tab && VIDEO_SITE_URL.test(tab.url || "")) target = tab;
     }
 
-    if (targetTabId == null) {
+    if (!target) {
       const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true }).catch(() => []);
-      if (activeTab && VIDEO_SITE_URL.test(activeTab.url || "")) {
-        targetTabId = activeTab.id;
-      }
+      if (activeTab && VIDEO_SITE_URL.test(activeTab.url || "")) target = activeTab;
     }
 
-    if (targetTabId == null) {
+    if (!target) {
       const candidates = await chrome.tabs.query({ url: VIDEO_SITE_PATTERNS });
       candidates.sort((a, b) =>
         Number(Boolean(b.audible)) - Number(Boolean(a.audible)) ||
         (b.lastAccessed || 0) - (a.lastAccessed || 0)
       );
-      targetTabId = candidates[0]?.id ?? null;
+      target = candidates[0] || null;
     }
 
-    if (targetTabId != null) {
-      await chrome.tabs.sendMessage(targetTabId, message).catch(() => {});
+    if (target?.id != null) {
+      // Karta otevřená před instalací rozšíření content script nemá: odpověď je pak undefined.
+      const response = await chrome.tabs.sendMessage(target.id, message).catch(() => undefined);
+      return { tab: target, response };
     }
   } catch (error) {
     console.debug("YouTube Mini: příkaz pro kartu s videem se nezdařil:", error);
+  }
+  return { tab: target, response: undefined };
+}
+
+function openAudioPanel(tab) {
+  const windowId = tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
+  chrome.sidePanel.open({ windowId }).catch((error) => {
+    console.debug("YouTube Mini: panel Zvuk se nepodařilo otevřít:", error);
+  });
+}
+
+// Zkratky Zesílit / Ztlumit: ikona na chvíli ukáže novou hlasitost.
+async function stepVolume(delta) {
+  const { response } = await sendToVideoTab({ type: "audio", action: "step", delta });
+  if (!response?.available) {
+    await flashBadge("?", "#bb3f35");
+    return;
+  }
+  const text = response.muted ? "0" : String(Math.round(response.level * 100));
+  await flashBadge(text, response.notice ? "#bb3f35" : response.level > 1 ? "#c2651a" : "#283d56");
+}
+
+// Krátce ukáže text na ikoně a pak vrátí stav PiP (ON/OFF), který tam byl.
+let badgeFlash = null;
+
+async function flashBadge(text, color) {
+  if (!badgeFlash) {
+    const [previousText, previousColor] = await Promise.all([
+      chrome.action.getBadgeText({}),
+      chrome.action.getBadgeBackgroundColor({})
+    ]);
+    badgeFlash ??= { text: previousText, color: previousColor, timer: null };
+  }
+  clearTimeout(badgeFlash.timer);
+  await Promise.all([
+    chrome.action.setBadgeBackgroundColor({ color }),
+    chrome.action.setBadgeText({ text })
+  ]);
+  badgeFlash.timer = setTimeout(() => {
+    const previous = badgeFlash;
+    badgeFlash = null;
+    void chrome.action.setBadgeBackgroundColor({ color: previous.color });
+    void chrome.action.setBadgeText({ text: previous.text });
+  }, BADGE_FLASH_MS);
+}
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
   }
 }
 
@@ -223,8 +306,16 @@ async function moveToBottomLeft(pipWindowId, sourceWindowId) {
 }
 
 async function showStatus(badge, title) {
+  const color = badge === "!" ? "#bb3f35" : "#283d56";
+  if (badgeFlash) {
+    // Ikona právě ukazuje hlasitost: stav PiP se ukáže, až zmizí.
+    badgeFlash.text = badge;
+    badgeFlash.color = color;
+    await chrome.action.setTitle({ title });
+    return;
+  }
   await Promise.all([
-    chrome.action.setBadgeBackgroundColor({ color: badge === "!" ? "#bb3f35" : "#283d56" }),
+    chrome.action.setBadgeBackgroundColor({ color }),
     chrome.action.setBadgeText({ text: badge }),
     chrome.action.setTitle({ title })
   ]);

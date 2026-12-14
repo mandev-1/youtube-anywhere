@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "description": "Přepne aktuálně přehrávané video z YouTube, Kicku, Twitche nebo Instagramu do Picture-in-Picture nad všechny stránky.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting"],
+  "permissions": ["activeTab", "scripting", "sidePanel", "contextMenus"],
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://m.youtube.com/*",
@@ -39,7 +39,7 @@
         "https://www.instagram.com/*",
         "https://instagram.com/*"
       ],
-      "js": ["autopip.js", "media-controls.js"],
+      "js": ["autopip.js", "media-controls.js", "audio-controls.js"],
       "run_at": "document_idle"
     },
     {
@@ -51,6 +51,9 @@
       "run_at": "document_idle"
     }
   ],
+  "side_panel": {
+    "default_path": "audio-panel.html"
+  },
   "background": {
     "service_worker": "background.js"
   },
@@ -91,6 +94,15 @@
     },
     "seek_forward": {
       "description": "Přetočit o 10 s dopředu (když to kanál dovoluje)"
+    },
+    "volume_up": {
+      "description": "Zesílit o 10 % (i nad 100 %, nejvýš 300 %)"
+    },
+    "volume_down": {
+      "description": "Ztlumit o 10 %"
+    },
+    "audio_panel": {
+      "description": "Otevřít panel Zvuk (hlasitost, zesílení, ekvalizér)"
     }
   },
   "icons": {
