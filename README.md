@@ -34,7 +34,7 @@ Nativní PiP okno Chromu má jen tlačítko *Ztlumit*, posuvník do něj přidat
 - **Zkratky:** *Zesílit o 10 %* a *Ztlumit o 10 %* fungují odkudkoli v Chromu, ikona rozšíření na chvíli ukáže novou hlasitost. Nastav je v `chrome://extensions/shortcuts`.
 - Panel ovládá stejnou kartu jako ostatní zkratky: tu s PiP, jinak aktivní, jinak tu, která hraje. Nahoře vidíš, o kterou jde.
 - Zesílení a ekvalizér platí pro celou kartu (i další video nebo reel) do jejího zavření.
-- Chrome pustí zesílení a ekvalizér až poté, co na stránku s videem aspoň jednou klikneš. Panel na to upozorní a nastavení se zapne samo po prvním kliknutí. U videí z cizí domény (některé reely na Instagramu) funguje jen hlasitost do 100 %.
+- Chrome pustí zesílení a ekvalizér až poté, co na stránku s videem aspoň jednou klikneš. Panel na to upozorní a nastavení se zapne samo po prvním kliknutí. U videí z cizí domény (některé reely na Instagramu) a u videí chráněných DRM (koupené nebo půjčené filmy) funguje jen hlasitost do 100 %.
 
 ### Kick VOD po výpadku pokračuje, kde bylo
 

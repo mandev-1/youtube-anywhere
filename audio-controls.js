@@ -20,6 +20,7 @@
 
   const NOTICE_ACTIVATION = "Chrome pustí zesílení a ekvalizér až po kliknutí do stránky s videem. Klikni jednou na video, nastavení se pak zapne samo.";
   const NOTICE_CROSS_ORIGIN = "U tohohle videa zesílení ani ekvalizér nejdou: web ho posílá z cizí domény a Chrome by ho úplně ztlumil. Hlasitost do 100 % funguje.";
+  const NOTICE_PROTECTED = "Tohle video je chráněné (DRM), Chrome jeho zvuk rozšíření nepustí. Zesílení ani ekvalizér na něj nejdou, hlasitost do 100 % funguje.";
   const NOTICE_TAKEN = "Tenhle web si zvuk videa zpracovává sám, zesílení ani ekvalizér na něj nejdou. Hlasitost do 100 % funguje.";
 
   // Nastavení karty: platí pro všechna videa v ní (i další reel nebo video na YouTube).
@@ -113,6 +114,8 @@
   // Zapojí video do řetězce. Vrací null, nebo důvod, proč to nejde.
   async function tap(video) {
     if (tapped.has(video)) return null;
+    // Zvuk z videa s DRM (EME) dává Chrome do Web Audio jen jako ticho.
+    if (video.mediaKeys) return NOTICE_PROTECTED;
     if (!canTap(video)) return NOTICE_CROSS_ORIGIN;
 
     if (!ctx) {
