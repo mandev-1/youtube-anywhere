@@ -13,6 +13,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release.yml"
+      - ".github/release.py"
 
 permissions:
   contents: write
@@ -40,97 +41,19 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "$EVENT_NAME" == "release" ]]; then
-            TAG="$RELEASE_TAG"
-          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            if [[ -n "${INPUT_TAG:-}" ]]; then
-              TAG="$INPUT_TAG"
-            else
-              TAG="$(gh release view --json tagName --jq '.tagName')"
-            fi
-          else
-            # Při prvním nasazení workflow doplní ZIP i k aktuálnímu nejnovějšímu releasu, pokud mu chybí.
-            RELEASE_JSON="$(gh release view --json tagName,assets 2>/dev/null || true)"
-            if [[ -z "$RELEASE_JSON" ]]; then
-              echo "Zatím neexistuje žádný GitHub Release, přeskakuji."
-              exit 0
-            fi
-            HAS_ZIP="$(jq -r '[.assets[].name | select(endswith(".zip"))] | length' <<<"$RELEASE_JSON")"
-            if [[ "$HAS_ZIP" != "0" ]]; then
-              echo "Nejnovější release už ZIP balíček má, přeskakuji."
-              exit 0
-            fi
-            TAG="$(jq -r '.tagName' <<<"$RELEASE_JSON")"
+          TAG="${RELEASE_TAG:-$INPUT_TAG}"
+          if [[ "$EVENT_NAME" == push && -z "$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')" ]]; then
+            exit 0
           fi
-
           if [[ -z "$TAG" ]]; then
-            echo "Nepodařilo se určit tag vydání." >&2
-            exit 1
+            TAG="$(gh release view --json tagName --jq '.tagName')"
+            if [[ -z "$TAG" ]]; then
+              echo "Zatím není dostupné žádné stabilní vydání."
+              exit 0
+            fi
           fi
-
+          [[ "$TAG" =~ ^[vV]?[0-9]+([.][0-9]+){0,3}$ ]] || exit 1
           if ! git rev-parse --verify "refs/tags/$TAG^{commit}" >/dev/null 2>&1; then
             git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
           fi
-
-          STAGE_DIR="$(mktemp -d)"
-          OUT_DIR="$(mktemp -d)"
-          trap 'rm -rf "$STAGE_DIR" "$OUT_DIR"' EXIT
-
-          git archive "refs/tags/$TAG" | tar -x -C "$STAGE_DIR"
-
-          # Odstranit skryté soubory/složky (.DS_Store, .github, .garden-files, .handoffs, .security, …)
-          # a interní dokumenty pro agenty, aby v ZIPu zůstalo jen samotné rozšíření.
-          find "$STAGE_DIR" -mindepth 1 -name '.*' -exec rm -rf {} +
-          rm -rf \
-            "$STAGE_DIR/AGENTS.md" \
-            "$STAGE_DIR/CLAUDE.md" \
-            "$STAGE_DIR/assets/manifest.json"
-
-          python3 - "$STAGE_DIR" "$TAG" <<'PY'
-          import json
-          import os
-          import re
-          import sys
-
-          stage_dir, tag = sys.argv[1], sys.argv[2]
-          manifest_path = os.path.join(stage_dir, "manifest.json")
-          with open(manifest_path, "r", encoding="utf-8") as f:
-              manifest = json.load(f)
-
-          clean_version = tag[1:] if tag.startswith(("v", "V")) else tag
-          if re.fullmatch(r"\d+(?:\.\d+){0,3}", clean_version):
-              manifest["version"] = clean_version
-
-          referenced = set()
-          if bg := manifest.get("background", {}).get("service_worker"):
-              referenced.add(bg)
-          if sp := manifest.get("side_panel", {}).get("default_path"):
-              referenced.add(sp)
-          for cs in manifest.get("content_scripts", []):
-              referenced.update(cs.get("js", []))
-              referenced.update(cs.get("css", []))
-          referenced.update(manifest.get("icons", {}).values())
-          referenced.update(manifest.get("action", {}).get("default_icon", {}).values())
-
-          missing = sorted(p for p in referenced if not os.path.isfile(os.path.join(stage_dir, p)))
-          if missing:
-              raise SystemExit(f"Chybí soubory odkazované v manifest.json: {', '.join(missing)}")
-
-          with open(manifest_path, "w", encoding="utf-8") as f:
-              json.dump(manifest, f, ensure_ascii=False, indent=2)
-              f.write("\n")
-          PY
-
-          SAFE_TAG="${TAG//[^A-Za-z0-9._-]/_}"
-          ZIP_NAME="youtube-anywhere-${SAFE_TAG}.zip"
-          ZIP_PATH="$OUT_DIR/$ZIP_NAME"
-
-          (
-            cd "$STAGE_DIR"
-            zip -r -9 "$ZIP_PATH" .
-          )
-
-          echo "Obsah $ZIP_NAME:"
-          unzip -l "$ZIP_PATH"
-
-          gh release upload "$TAG" "$ZIP_PATH" --clobber
+          python3 .github/release.py "$TAG" "$EVENT_NAME"
