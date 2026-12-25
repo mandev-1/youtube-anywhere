@@ -55,6 +55,6 @@
       return nativePause.apply(this, arguments);
     };
   } catch (err) {
-    console.debug("YouTube Mini: Instagram background fix se nezdařil:", err);
+    console.debug("Floatwave: Instagram background fix se nezdařil:", err);
   }
 })();

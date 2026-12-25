@@ -1,0 +1,149 @@
+{
+  "extensionName": {
+    "message": "Floatwave – Picture-in-Picture & Audio"
+  },
+  "description": {
+    "message": "Float videos from YouTube, Kick, Twitch and Instagram above other tabs. Control playback, volume and EQ from Chrome."
+  },
+  "toggleTitle": {
+    "message": "Floatwave – Toggle Picture-in-Picture"
+  },
+  "command_execute_action": {
+    "message": "Toggle Picture-in-Picture"
+  },
+  "commandnext_video": {
+    "message": "Next reel or video"
+  },
+  "commandprev_video": {
+    "message": "Previous reel or video"
+  },
+  "commandplay_pause": {
+    "message": "Play or pause"
+  },
+  "commandseek_backward": {
+    "message": "Seek back 10 seconds when available"
+  },
+  "commandseek_forward": {
+    "message": "Seek forward 10 seconds when available"
+  },
+  "commandvolume_up": {
+    "message": "Raise volume by 10% (up to 300%)"
+  },
+  "commandvolume_down": {
+    "message": "Lower volume by 10%"
+  },
+  "commandaudio_panel": {
+    "message": "Open the Audio panel"
+  },
+  "audio": {
+    "message": "Audio"
+  },
+  "searching": {
+    "message": "Looking for a video…"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "mute": {
+    "message": "Mute"
+  },
+  "quickVolume": {
+    "message": "Volume presets"
+  },
+  "boostHint": {
+    "message": "Above 100%, a limiter helps reduce distortion."
+  },
+  "equalizer": {
+    "message": "Equalizer"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "presets": {
+    "message": "Equalizer presets"
+  },
+  "reset": {
+    "message": "Reset to defaults"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "empty": {
+    "message": "Play a video on YouTube, Kick, Twitch or Instagram to see it here."
+  },
+  "bass": {
+    "message": "Bass"
+  },
+  "speech": {
+    "message": "Speech"
+  },
+  "treble": {
+    "message": "Treble"
+  },
+  "lowBass": {
+    "message": "Less bass"
+  },
+  "zero": {
+    "message": "Double-click to reset to 0 dB"
+  },
+  "noTab": {
+    "message": "No video tab"
+  },
+  "reload": {
+    "message": "Reload the video tab. Tabs opened before installation or an update need a refresh."
+  },
+  "videoTab": {
+    "message": "Video tab"
+  },
+  "custom": {
+    "message": "Custom"
+  },
+  "unmute": {
+    "message": "Unmute"
+  },
+  "menuAudio": {
+    "message": "Audio: volume, boost and equalizer"
+  },
+  "running": {
+    "message": "Floatwave is on. Click to close."
+  },
+  "stopped": {
+    "message": "Floatwave is off."
+  },
+  "playFirst": {
+    "message": "Play a video on YouTube, Kick, Twitch or Instagram first."
+  },
+  "retry": {
+    "message": "Could not open Picture-in-Picture. Try clicking the extension on the video tab."
+  },
+  "failed": {
+    "message": "Could not start Picture-in-Picture. Open a supported video and try again."
+  },
+  "activation": {
+    "message": "Click the video once to enable boost and EQ."
+  },
+  "crossOrigin": {
+    "message": "Chrome blocks audio processing for this cross-origin video. Volume up to 100% still works."
+  },
+  "protectedAudio": {
+    "message": "This video uses DRM. Boost and EQ are unavailable. Volume up to 100% still works."
+  },
+  "taken": {
+    "message": "This site processes its own audio. Boost and EQ are unavailable. Volume up to 100% still works."
+  },
+  "disabled": {
+    "message": "Picture-in-Picture is disabled on this page."
+  },
+  "notReady": {
+    "message": "No video is ready yet."
+  },
+  "gesture": {
+    "message": "Chrome needs a click. Switch to the video tab and try again."
+  },
+  "unknown": {
+    "message": "Unknown error"
+  },
+  "cannotStart": {
+    "message": "Could not open PiP"
+  }
+}

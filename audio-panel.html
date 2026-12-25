@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zvuk</title>
+  <title data-i18n="audio">Audio</title>
   <link rel="stylesheet" href="audio-panel.css">
 </head>
 <body>
   <header class="head">
-    <h1>Zvuk</h1>
+    <h1 data-i18n="audio">Audio</h1>
     <div class="source" id="source">
       <img class="source-icon" id="source-icon" alt="" hidden>
-      <span class="source-text" id="source-text">Hledám video…</span>
+      <span class="source-text" id="source-text" data-i18n="searching">Looking for a video…</span>
     </div>
   </header>
 
   <main id="controls" aria-disabled="true">
     <section class="block" aria-labelledby="volume-title">
       <div class="row-head">
-        <h2 id="volume-title">Hlasitost</h2>
+        <h2 id="volume-title" data-i18n="volume">Volume</h2>
         <output class="level" id="level-value" for="level">100 %</output>
       </div>
 
       <div class="volume-line">
-        <button type="button" class="icon-button" id="mute" aria-pressed="false" title="Ztlumit">
+        <button type="button" class="icon-button" id="mute" aria-pressed="false" data-i18n-title="mute" title="Mute">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path class="speaker" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
             <path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
@@ -41,23 +41,23 @@
         </div>
       </div>
 
-      <div class="quick" role="group" aria-label="Rychlá volba hlasitosti">
+      <div class="quick" role="group" data-i18n-aria-label="quickVolume" aria-label="Volume presets">
         <button type="button" data-level="50">50 %</button>
         <button type="button" data-level="100">100 %</button>
         <button type="button" data-level="150">150 %</button>
         <button type="button" data-level="200">200 %</button>
       </div>
 
-      <p class="hint" id="boost-hint" hidden>Nad 100 % zesiluje rozšíření. Omezovač hlídá, aby zvuk nepraskal.</p>
+      <p class="hint" id="boost-hint" hidden data-i18n="boostHint">Above 100%, a limiter helps reduce distortion.</p>
     </section>
 
     <section class="block" aria-labelledby="eq-title">
       <div class="row-head">
-        <h2 id="eq-title">Ekvalizér</h2>
-        <span class="preset-name" id="preset-name">Vypnuto</span>
+        <h2 id="eq-title" data-i18n="equalizer">Equalizer</h2>
+        <span class="preset-name" id="preset-name" data-i18n="off">Off</span>
       </div>
 
-      <div class="presets" role="group" aria-label="Předvolby ekvalizéru" id="presets"></div>
+      <div class="presets" role="group" data-i18n-aria-label="presets" aria-label="Equalizer presets" id="presets"></div>
 
       <div class="bands" id="bands"></div>
     </section>
@@ -65,12 +65,12 @@
     <p class="notice" id="notice" role="status" hidden></p>
 
     <footer class="foot">
-      <button type="button" class="text-button" id="reset">Obnovit výchozí</button>
-      <button type="button" class="text-button" id="shortcuts">Klávesové zkratky</button>
+      <button type="button" class="text-button" id="reset" data-i18n="reset">Reset to defaults</button>
+      <button type="button" class="text-button" id="shortcuts" data-i18n="shortcuts">Keyboard shortcuts</button>
     </footer>
   </main>
 
-  <p class="empty" id="empty" hidden>Žádné video. Pusť video na YouTube, Kicku, Twitchi nebo Instagramu a panel ho najde sám.</p>
+  <p class="empty" id="empty" hidden data-i18n="empty">Play a video on YouTube, Kick, Twitch or Instagram to see it here.</p>
 
   <script src="audio-panel.js"></script>
 </body>

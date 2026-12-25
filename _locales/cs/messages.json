@@ -1,0 +1,149 @@
+{
+  "extensionName": {
+    "message": "Floatwave – obraz v obraze a zvuk"
+  },
+  "description": {
+    "message": "Plovoucí video z YouTube, Kicku, Twitche a Instagramu nad ostatními kartami. Ovládej přehrávání, hlasitost a ekvalizér v Chromu."
+  },
+  "toggleTitle": {
+    "message": "Floatwave – zapnout nebo vypnout plovoucí video"
+  },
+  "command_execute_action": {
+    "message": "Zapnout nebo vypnout plovoucí video"
+  },
+  "commandnext_video": {
+    "message": "Přejít na další reel / video"
+  },
+  "commandprev_video": {
+    "message": "Přejít na předchozí reel / video"
+  },
+  "commandplay_pause": {
+    "message": "Pozastavit / pustit video (i v PiP)"
+  },
+  "commandseek_backward": {
+    "message": "Přetočit o 10 s zpět (když to kanál dovoluje)"
+  },
+  "commandseek_forward": {
+    "message": "Přetočit o 10 s dopředu (když to kanál dovoluje)"
+  },
+  "commandvolume_up": {
+    "message": "Zesílit o 10 % (i nad 100 %, nejvýš 300 %)"
+  },
+  "commandvolume_down": {
+    "message": "Ztlumit o 10 %"
+  },
+  "commandaudio_panel": {
+    "message": "Otevřít panel Zvuk (hlasitost, zesílení, ekvalizér)"
+  },
+  "audio": {
+    "message": "Zvuk"
+  },
+  "searching": {
+    "message": "Hledám video…"
+  },
+  "volume": {
+    "message": "Hlasitost"
+  },
+  "mute": {
+    "message": "Ztlumit"
+  },
+  "quickVolume": {
+    "message": "Rychlá volba hlasitosti"
+  },
+  "boostHint": {
+    "message": "Nad 100 % zesiluje rozšíření. Omezovač hlídá, aby zvuk nepraskal."
+  },
+  "equalizer": {
+    "message": "Ekvalizér"
+  },
+  "off": {
+    "message": "Vypnuto"
+  },
+  "presets": {
+    "message": "Předvolby ekvalizéru"
+  },
+  "reset": {
+    "message": "Obnovit výchozí"
+  },
+  "shortcuts": {
+    "message": "Klávesové zkratky"
+  },
+  "empty": {
+    "message": "Žádné video. Pusť video na YouTube, Kicku, Twitchi nebo Instagramu a panel ho najde sám."
+  },
+  "bass": {
+    "message": "Basy"
+  },
+  "speech": {
+    "message": "Řeč"
+  },
+  "treble": {
+    "message": "Výšky"
+  },
+  "lowBass": {
+    "message": "Méně basů"
+  },
+  "zero": {
+    "message": "Dvojklik vrátí na 0 dB"
+  },
+  "noTab": {
+    "message": "Žádná karta s videem"
+  },
+  "reload": {
+    "message": "Obnov kartu s videem (⌘R / F5). Karty otevřené před instalací nebo aktualizací rozšíření panel nevidí."
+  },
+  "videoTab": {
+    "message": "Karta s videem"
+  },
+  "custom": {
+    "message": "Vlastní"
+  },
+  "unmute": {
+    "message": "Zapnout zvuk"
+  },
+  "menuAudio": {
+    "message": "Zvuk: hlasitost, zesílení a ekvalizér"
+  },
+  "running": {
+    "message": "Floatwave běží. Kliknutím ho vypneš."
+  },
+  "stopped": {
+    "message": "Floatwave vypnuto."
+  },
+  "playFirst": {
+    "message": "Otevři video na YouTube, Kicku, Twitchi nebo Instagramu a spusť přehrávání."
+  },
+  "retry": {
+    "message": "Nepodařilo se zapnout PiP. Zkus kliknout přímo na kartě s videem."
+  },
+  "failed": {
+    "message": "PiP se nepodařilo spustit. Otevři video na YouTube, Kicku, Twitchi nebo Instagramu a klikni znovu."
+  },
+  "activation": {
+    "message": "Chrome pustí zesílení a ekvalizér až po kliknutí do stránky s videem. Klikni jednou na video, nastavení se pak zapne samo."
+  },
+  "crossOrigin": {
+    "message": "U tohohle videa zesílení ani ekvalizér nejdou: web ho posílá z cizí domény a Chrome by ho úplně ztlumil. Hlasitost do 100 % funguje."
+  },
+  "protectedAudio": {
+    "message": "Tohle video je chráněné (DRM), Chrome jeho zvuk rozšíření nepustí. Zesílení ani ekvalizér na něj nejdou, hlasitost do 100 % funguje."
+  },
+  "taken": {
+    "message": "Tenhle web si zvuk videa zpracovává sám, zesílení ani ekvalizér na něj nejdou. Hlasitost do 100 % funguje."
+  },
+  "disabled": {
+    "message": "Picture-in-Picture je na této stránce zakázaný."
+  },
+  "notReady": {
+    "message": "Na stránce zatím neběží připravené video."
+  },
+  "gesture": {
+    "message": "Chrome vyžaduje přímé kliknutí uživatele: aktivuj kartu s videem a zkus znovu."
+  },
+  "unknown": {
+    "message": "neznámá chyba"
+  },
+  "cannotStart": {
+    "message": "Nelze spustit PiP"
+  }
+}

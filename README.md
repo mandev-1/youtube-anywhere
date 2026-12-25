@@ -1,11 +1,24 @@
-# YouTube Mini – vlevo dole
+# Floatwave
+
+English by default · [Čeština](#čeština) · [Privacy / Soukromí](PRIVACY.md)
+
+Float a video from YouTube, Kick, Twitch or Instagram above your other tabs using Chrome’s native Picture-in-Picture player. Chrome 116 or later. No build step.
+
+1. Extract the extension ZIP from [Releases](https://github.com/mandev-1/youtube-anywhere/releases/latest). Open chrome://extensions, enable Developer mode and choose Load unpacked. Select the folder containing manifest.json.
+2. Reload open video tabs, start playback and click the toolbar icon or press Alt+Shift+P. Chrome decides window placement. Automatic PiP depends on browser permissions.
+3. Right-click the icon and choose Audio for volume, boost and five-band EQ. Click the video first. Protected or cross-origin media can limit audio controls.
+4. Use Alt+Shift+Down / Up to navigate supported feeds. Configure additional playback shortcuts at chrome://extensions/shortcuts.
+
+[Store listing](store/listing.md) · [Submission and test instructions](store/submission.md)
+
+## Čeština
 
 Minimalistická Chrome extension (Manifest V3, vanilla JavaScript, **bez npm a bez buildu**).
 Přesouvá **původní** video z **YouTube**, **Kicku** (např. `kick.com/xqc`), **Twitche** (např. `twitch.tv/shroud`) nebo **Instagramu (Reels)** do nativního Picture-in-Picture okna, které je vidět při procházení jiných stránek i aplikací. Nevzniká další přehrávač a zvuk se neduplikuje.
 
 ## Instalace
 
-1. Rozbal ZIP.
+1. Z [nejnovějšího vydání (Releases)](https://github.com/mandev-1/youtube-anywhere/releases/latest) stáhni `youtube-anywhere-v….zip` a rozbal ho.
 2. Do adresního řádku Chromu napiš `chrome://extensions`.
 3. Aktivuj **Režim pro vývojáře / Developer mode**.
 4. Klikni **Načíst rozbalené / Load unpacked**.

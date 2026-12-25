@@ -1,12 +1,23 @@
+document.documentElement.lang = chrome.i18n.getMessage("@@ui_locale").replaceAll("_", "-");
+for (const el of document.querySelectorAll("[data-i18n]")) {
+  el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+}
+for (const attr of ["title", "aria-label"]) {
+  const key = "data-i18n-" + attr;
+  for (const el of document.querySelectorAll("[" + key + "]")) {
+    el.setAttribute(attr, chrome.i18n.getMessage(el.getAttribute(key)));
+  }
+}
+
 // Postranní panel Zvuk: hlasitost 0–300 %, ztlumení a ekvalizér pro kartu s videem.
 // Požadavky jdou přes background.js, který vybere stejnou kartu jako klávesové zkratky
 // (nejdřív tu s PiP, pak aktivní, pak tu, která hraje). Nastavení drží audio-controls.js v kartě.
 const PRESETS = [
-  { name: "Vypnuto", eq: [0, 0, 0, 0, 0] },
-  { name: "Basy", eq: [6, 3, 0, 0, 1] },
-  { name: "Řeč", eq: [-4, -1, 2, 4, 1] },
-  { name: "Výšky", eq: [0, 0, 0, 3, 5] },
-  { name: "Méně basů", eq: [-8, -3, 0, 0, 0] }
+  { name: chrome.i18n.getMessage("off"), eq: [0, 0, 0, 0, 0] },
+  { name: chrome.i18n.getMessage("bass"), eq: [6, 3, 0, 0, 1] },
+  { name: chrome.i18n.getMessage("speech"), eq: [-4, -1, 2, 4, 1] },
+  { name: chrome.i18n.getMessage("treble"), eq: [0, 0, 0, 3, 5] },
+  { name: chrome.i18n.getMessage("lowBass"), eq: [-8, -3, 0, 0, 0] }
 ];
 const DEFAULT_BANDS = [60, 250, 1000, 4000, 12000];
 const EQ_LIMIT = 12;
@@ -73,7 +84,7 @@ function buildBands(frequencies) {
     input.max = String(EQ_LIMIT);
     input.step = "1";
     input.value = "0";
-    input.title = "Dvojklik vrátí na 0 dB";
+    input.title = chrome.i18n.getMessage("zero");
 
     const output = document.createElement("output");
     output.htmlFor = id;
@@ -165,7 +176,7 @@ async function request(payload) {
   try {
     return await chrome.runtime.sendMessage({ type: "audio-request", request: payload });
   } catch (error) {
-    console.debug("YouTube Mini: panel Zvuk nedostal odpověď:", error);
+    console.debug("Floatwave: panel Zvuk nedostal odpověď:", error);
     return null;
   }
 }
@@ -195,7 +206,7 @@ function render(result) {
     // Background nenašel žádnou kartu s videem.
     tabId = null;
     sourceIcon.hidden = true;
-    sourceText.textContent = "Žádná karta s videem";
+    sourceText.textContent = chrome.i18n.getMessage("noTab");
   }
 
   if (!next?.available) {
@@ -203,8 +214,8 @@ function render(result) {
     controls.hidden = true;
     empty.hidden = false;
     empty.textContent = result?.tab && !next
-      ? "Obnov kartu s videem (⌘R / F5). Karty otevřené před instalací nebo aktualizací rozšíření panel nevidí."
-      : "Žádné video. Pusť video na YouTube, Kicku, Twitchi nebo Instagramu a panel ho najde sám.";
+      ? chrome.i18n.getMessage("reload")
+      : chrome.i18n.getMessage("empty");
     return;
   }
 
@@ -228,14 +239,10 @@ function render(result) {
 
 function renderSource(tab) {
   tabId = tab.id;
-  sourceText.textContent = tab.title || tab.host || "Karta s videem";
+  sourceText.textContent = tab.title || tab.host || chrome.i18n.getMessage("videoTab");
   sourceText.title = tab.title || "";
-  if (tab.favIconUrl) {
-    sourceIcon.src = tab.favIconUrl;
-    sourceIcon.hidden = false;
-  } else {
-    sourceIcon.hidden = true;
-  }
+  sourceIcon.src = "assets/icon32.png";
+  sourceIcon.hidden = false;
 }
 
 function paintLevel(value, muted) {
@@ -249,7 +256,7 @@ function paintLevel(value, muted) {
   levelValue.textContent = muted ? "Ztlumeno" : `${value} %`;
   boostHint.hidden = !boosted;
   muteButton.setAttribute("aria-pressed", String(Boolean(muted)));
-  muteButton.title = muted ? "Zapnout zvuk" : "Ztlumit";
+  muteButton.title = muted ? chrome.i18n.getMessage("unmute") : chrome.i18n.getMessage("mute");
   muteButton.setAttribute("aria-label", muteButton.title);
 }
 
@@ -270,7 +277,7 @@ function setEqInputs(values) {
 
 function renderPreset(values) {
   const match = PRESETS.find((preset) => preset.eq.every((value, index) => value === (values?.[index] ?? 0)));
-  presetName.textContent = match ? match.name : "Vlastní";
+  presetName.textContent = match ? match.name : chrome.i18n.getMessage("custom");
   [...presetsBox.children].forEach((button) => {
     button.setAttribute("aria-pressed", String(button.textContent === match?.name));
   });

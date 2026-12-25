@@ -3,7 +3,7 @@
 (async () => {
   try {
     if (!document.pictureInPictureEnabled) {
-      return { status: "error", message: "Picture-in-Picture je na této stránce zakázaný." };
+      return { status: "error", message: chrome.i18n.getMessage("disabled") };
     }
 
     if (document.pictureInPictureElement) {
@@ -25,7 +25,7 @@
       .sort((a, b) => score(b) - score(a))[0];
 
     if (!video) {
-      return { status: "error", message: "Na stránce zatím neběží připravené video." };
+      return { status: "error", message: chrome.i18n.getMessage("notReady") };
     }
 
     video.disablePictureInPicture = false;
@@ -50,8 +50,8 @@
     return {
       status: "error",
       message: error?.name === "NotAllowedError"
-        ? "Chrome vyžaduje přímé kliknutí uživatele: aktivuj kartu s videem a zkus znovu."
-        : `Nelze spustit PiP: ${error?.message || "neznámá chyba"}`
+        ? chrome.i18n.getMessage("gesture")
+        : `${chrome.i18n.getMessage("cannotStart")}: ${error?.message || chrome.i18n.getMessage("unknown")}`
     };
   }
 

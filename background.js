@@ -35,7 +35,7 @@ chrome.runtime.onInstalled.addListener(() => {
   // Pravé kliknutí na ikonu rozšíření: panel Zvuk.
   chrome.contextMenus.create({
     id: AUDIO_MENU_ID,
-    title: "Zvuk: hlasitost, zesílení a ekvalizér",
+    title: chrome.i18n.getMessage("menuAudio"),
     contexts: ["action"]
   }, () => void chrome.runtime.lastError);
 });
@@ -70,7 +70,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "audio-request" && sender?.url?.startsWith(chrome.runtime.getURL(""))) {
     void sendToVideoTab({ ...message.request, type: "audio" }).then(({ tab, response }) => {
       sendResponse({
-        tab: tab ? { id: tab.id, title: tab.title, favIconUrl: tab.favIconUrl, host: hostOf(tab.url) } : null,
+        tab: tab ? { id: tab.id, title: tab.title, host: hostOf(tab.url) } : null,
         state: response ?? null
       });
     });
@@ -83,12 +83,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (sender?.tab?.id != null) {
       activePipTabId = sender.tab.id;
     }
-    void showStatus("ON", "YouTube Mini běží. Kliknutím ho vypneš.");
+    void showStatus("ON", chrome.i18n.getMessage("running"));
   } else {
     if (sender?.tab?.id != null && sender.tab.id === activePipTabId) {
       activePipTabId = null;
     }
-    void showStatus("OFF", "YouTube Mini vypnuto.");
+    void showStatus("OFF", chrome.i18n.getMessage("stopped"));
   }
 });
 
@@ -147,7 +147,7 @@ async function sendToVideoTab(message) {
       return { tab: target, response };
     }
   } catch (error) {
-    console.debug("YouTube Mini: příkaz pro kartu s videem se nezdařil:", error);
+    console.debug("Floatwave: příkaz pro kartu s videem se nezdařil:", error);
   }
   return { tab: target, response: undefined };
 }
@@ -155,7 +155,7 @@ async function sendToVideoTab(message) {
 function openAudioPanel(tab) {
   const windowId = tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
   chrome.sidePanel.open({ windowId }).catch((error) => {
-    console.debug("YouTube Mini: panel Zvuk se nepodařilo otevřít:", error);
+    console.debug("Floatwave: panel Zvuk se nepodařilo otevřít:", error);
   });
 }
 
@@ -222,7 +222,7 @@ async function toggleFromAction(clickedTab) {
     }
 
     if (!target?.id) {
-      await showStatus("?", "Otevři video na YouTube, Kicku, Twitchi nebo Instagramu a spusť přehrávání.");
+      await showStatus("?", chrome.i18n.getMessage("playFirst"));
       return;
     }
 
@@ -250,19 +250,19 @@ async function toggleFromAction(clickedTab) {
 
     if (result?.status === "opened") {
       activePipTabId = target.id;
-      await showStatus("ON", "YouTube Mini běží. Kliknutím ho vypneš.");
+      await showStatus("ON", chrome.i18n.getMessage("running"));
     } else if (result?.status === "closed") {
       placement = null;
       if (activePipTabId === target.id) activePipTabId = null;
-      await showStatus("OFF", "YouTube Mini vypnuto.");
+      await showStatus("OFF", chrome.i18n.getMessage("stopped"));
     } else {
       placement = null;
-      await showStatus("!", result?.message || "Nepodařilo se zapnout PiP. Zkus kliknout přímo na kartě s videem.");
+      await showStatus("!", result?.message || chrome.i18n.getMessage("retry"));
     }
   } catch (error) {
     placement = null;
-    console.error("YouTube Mini:", error);
-    await showStatus("!", "PiP se nepodařilo spustit. Otevři video na YouTube, Kicku, Twitchi nebo Instagramu a klikni znovu.");
+    console.error("Floatwave:", error);
+    await showStatus("!", chrome.i18n.getMessage("failed"));
   }
 }
 
@@ -282,7 +282,7 @@ async function closeAutoPip(tabId, knownUrl) {
     });
   } catch (error) {
     // Karta se načítá, byla zahozena nebo zavřena – není co zavírat.
-    console.debug("YouTube Mini: zavření PiP po návratu se nepovedlo:", error);
+    console.debug("Floatwave: zavření PiP po návratu se nepovedlo:", error);
   }
 }
 

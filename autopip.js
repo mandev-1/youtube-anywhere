@@ -95,7 +95,7 @@
     try {
       await video.requestPictureInPicture();
     } catch (error) {
-      console.debug("YouTube Mini: automatické PiP se nepodařilo:", error);
+      console.debug("Floatwave: automatické PiP se nepodařilo:", error);
     }
   }
 
@@ -209,7 +209,7 @@
         await video.requestPictureInPicture();
       }
     } catch (err) {
-      console.debug("YouTube Mini: přechod v PiP se nezdařil:", err);
+      console.debug("Floatwave: přechod v PiP se nezdařil:", err);
     }
   }
 

@@ -18,10 +18,10 @@
   const RESUME_TIMEOUT_MS = 400;
   const BROADCAST_EVERY_MS = 150;
 
-  const NOTICE_ACTIVATION = "Chrome pustí zesílení a ekvalizér až po kliknutí do stránky s videem. Klikni jednou na video, nastavení se pak zapne samo.";
-  const NOTICE_CROSS_ORIGIN = "U tohohle videa zesílení ani ekvalizér nejdou: web ho posílá z cizí domény a Chrome by ho úplně ztlumil. Hlasitost do 100 % funguje.";
-  const NOTICE_PROTECTED = "Tohle video je chráněné (DRM), Chrome jeho zvuk rozšíření nepustí. Zesílení ani ekvalizér na něj nejdou, hlasitost do 100 % funguje.";
-  const NOTICE_TAKEN = "Tenhle web si zvuk videa zpracovává sám, zesílení ani ekvalizér na něj nejdou. Hlasitost do 100 % funguje.";
+  const NOTICE_ACTIVATION = chrome.i18n.getMessage("activation");
+  const NOTICE_CROSS_ORIGIN = chrome.i18n.getMessage("crossOrigin");
+  const NOTICE_PROTECTED = chrome.i18n.getMessage("protectedAudio");
+  const NOTICE_TAKEN = chrome.i18n.getMessage("taken");
 
   // Nastavení karty: platí pro všechna videa v ní (i další reel nebo video na YouTube).
   let gainLevel = 1;
@@ -38,7 +38,7 @@
     if (message?.type !== "audio") return;
     handle(message)
       .then(sendResponse, (error) => {
-        console.debug("YouTube Mini: zvuk se nepodařilo nastavit:", error);
+        console.debug("Floatwave: zvuk se nepodařilo nastavit:", error);
         sendResponse(snapshot(targetVideo(), null));
       });
     return true;
@@ -138,7 +138,7 @@
     try {
       ctx.createMediaElementSource(video).connect(chain.input);
     } catch (error) {
-      console.debug("YouTube Mini: video nejde zapojit do Web Audio:", error);
+      console.debug("Floatwave: video nejde zapojit do Web Audio:", error);
       return NOTICE_TAKEN;
     }
     tapped.add(video);

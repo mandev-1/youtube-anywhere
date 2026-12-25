@@ -1,11 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Mini – vlevo dole",
-  "short_name": "YouTube Mini",
+  "name": "__MSG_extensionName__",
+  "short_name": "Floatwave",
   "version": "1.0.0",
-  "description": "Přepne aktuálně přehrávané video z YouTube, Kicku, Twitche nebo Instagramu do Picture-in-Picture nad všechny stránky.",
+  "description": "__MSG_description__",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting", "sidePanel", "contextMenus"],
+  "permissions": [
+    "scripting",
+    "sidePanel",
+    "contextMenus"
+  ],
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://m.youtube.com/*",
@@ -23,7 +27,9 @@
         "https://www.instagram.com/*",
         "https://instagram.com/*"
       ],
-      "js": ["instagram-fix.js"],
+      "js": [
+        "instagram-fix.js"
+      ],
       "world": "MAIN",
       "run_at": "document_start"
     },
@@ -39,7 +45,11 @@
         "https://www.instagram.com/*",
         "https://instagram.com/*"
       ],
-      "js": ["autopip.js", "media-controls.js", "audio-controls.js"],
+      "js": [
+        "autopip.js",
+        "media-controls.js",
+        "audio-controls.js"
+      ],
       "run_at": "document_idle"
     },
     {
@@ -47,7 +57,9 @@
         "https://kick.com/*",
         "https://www.kick.com/*"
       ],
-      "js": ["kick-vod.js"],
+      "js": [
+        "kick-vod.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -58,7 +70,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "YouTube Mini: zapnout / vypnout plovoucí video",
+    "default_title": "__MSG_toggleTitle__",
     "default_icon": {
       "16": "assets/icon16.png",
       "32": "assets/icon32.png"
@@ -70,39 +82,39 @@
         "default": "Alt+Shift+P",
         "mac": "Alt+Shift+P"
       },
-      "description": "Zapnout nebo vypnout YouTube Mini"
+      "description": "__MSG_command_execute_action__"
     },
     "next_video": {
       "suggested_key": {
         "default": "Alt+Shift+Down",
         "mac": "Alt+Shift+Down"
       },
-      "description": "Přejít na další reel / video"
+      "description": "__MSG_commandnext_video__"
     },
     "prev_video": {
       "suggested_key": {
         "default": "Alt+Shift+Up",
         "mac": "Alt+Shift+Up"
       },
-      "description": "Přejít na předchozí reel / video"
+      "description": "__MSG_commandprev_video__"
     },
     "play_pause": {
-      "description": "Pozastavit / pustit video (i v PiP)"
+      "description": "__MSG_commandplay_pause__"
     },
     "seek_backward": {
-      "description": "Přetočit o 10 s zpět (když to kanál dovoluje)"
+      "description": "__MSG_commandseek_backward__"
     },
     "seek_forward": {
-      "description": "Přetočit o 10 s dopředu (když to kanál dovoluje)"
+      "description": "__MSG_commandseek_forward__"
     },
     "volume_up": {
-      "description": "Zesílit o 10 % (i nad 100 %, nejvýš 300 %)"
+      "description": "__MSG_commandvolume_up__"
     },
     "volume_down": {
-      "description": "Ztlumit o 10 %"
+      "description": "__MSG_commandvolume_down__"
     },
     "audio_panel": {
-      "description": "Otevřít panel Zvuk (hlasitost, zesílení, ekvalizér)"
+      "description": "__MSG_commandaudio_panel__"
     }
   },
   "icons": {
@@ -110,5 +122,6 @@
     "32": "assets/icon32.png",
     "48": "assets/icon48.png",
     "128": "assets/icon128.png"
-  }
+  },
+  "default_locale": "en"
 }
